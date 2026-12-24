@@ -9,6 +9,15 @@ interface SmartImageProps {
   loading?: 'lazy' | 'eager';
 }
 
+function deployedImageUrl(src: string): string {
+  const cleanSrc = src.split(/[?#]/)[0];
+  const filenameMatch = cleanSrc.match(/([^/]+\.(?:jpe?g|png|webp|avif|svg))$/i);
+  if (filenameMatch && (cleanSrc.startsWith('/src/assets/') || cleanSrc.includes('/src/assets/'))) {
+    return `/images/${filenameMatch[1]}`;
+  }
+  return src;
+}
+
 export function SmartImage({
   src,
   alt,
@@ -17,12 +26,13 @@ export function SmartImage({
   loading = 'lazy',
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
+  const resolvedSrc = deployedImageUrl(src);
 
   useEffect(() => {
     setFailed(false);
-  }, [src]);
+  }, [resolvedSrc]);
 
-  if (failed || !src) {
+  if (failed || !resolvedSrc) {
     return (
       <div
         role="img"
@@ -39,7 +49,7 @@ export function SmartImage({
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={alt}
       loading={loading}
       referrerPolicy="no-referrer"

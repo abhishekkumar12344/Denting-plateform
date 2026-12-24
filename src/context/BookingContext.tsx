@@ -11,6 +11,18 @@ import { INITIAL_SERVICES } from '../data/services';
 import { INITIAL_GALLERY } from '../data/gallery';
 import { INITIAL_TESTIMONIALS } from '../data/testimonials';
 import { readFromStorage, STORAGE_KEYS, writeToStorage } from '../utils/storage';
+import { IMAGES } from '../data/assets';
+
+function migrateStoredImageUrl(image: string): string {
+  if (!image) return image;
+  if (image.includes('hero_paint_booth_1798115547137.jpg')) return IMAGES.heroBooth;
+  if (image.includes('luxury_ceramic_polish_1798115546996.jpg')) return IMAGES.ceramicPolish;
+  if (image.includes('motorcycle_repaint_1798115546175.jpg')) return IMAGES.motorcycleRepaint;
+  if (image.includes('commercial_truck_paint_1798115547647.jpg')) return IMAGES.truckPaint;
+  if (image.includes('car_dent_before_1798115547888.jpg')) return IMAGES.dentBefore;
+  if (image.includes('car_dent_after_1798115548003.jpg')) return IMAGES.dentAfter;
+  return image;
+}
 
 const SEEDED_BOOKINGS: Booking[] = [
   {
@@ -146,10 +158,18 @@ export function BookingProvider({ children }: { children: React.ReactNode }) {
     readFromStorage<Booking[]>(STORAGE_KEYS.bookings, SEEDED_BOOKINGS)
   );
   const [services, setServices] = useState<ServiceItem[]>(() =>
-    readFromStorage<ServiceItem[]>(STORAGE_KEYS.services, INITIAL_SERVICES)
+    readFromStorage<ServiceItem[]>(STORAGE_KEYS.services, INITIAL_SERVICES).map((service) => ({
+      ...service,
+      image: migrateStoredImageUrl(service.image),
+    }))
   );
   const [gallery, setGallery] = useState<GalleryItem[]>(() =>
-    readFromStorage<GalleryItem[]>(STORAGE_KEYS.gallery, INITIAL_GALLERY)
+    readFromStorage<GalleryItem[]>(STORAGE_KEYS.gallery, INITIAL_GALLERY).map((item) => ({
+      ...item,
+      image: migrateStoredImageUrl(item.image),
+      beforeImage: item.beforeImage ? migrateStoredImageUrl(item.beforeImage) : item.beforeImage,
+      afterImage: item.afterImage ? migrateStoredImageUrl(item.afterImage) : item.afterImage,
+    }))
   );
   const [testimonials, setTestimonials] = useState<Testimonial[]>(() =>
     readFromStorage<Testimonial[]>(STORAGE_KEYS.testimonials, INITIAL_TESTIMONIALS)

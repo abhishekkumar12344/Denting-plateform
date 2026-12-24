@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Car } from 'lucide-react';
 
 interface SmartImageProps {
@@ -17,6 +17,10 @@ export function SmartImage({
   loading = 'lazy',
 }: SmartImageProps) {
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [src]);
 
   if (failed || !src) {
     return (

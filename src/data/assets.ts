@@ -1,11 +1,21 @@
+
+import heroBooth from '../assets/images/hero_paint_booth_1798115547137.jpg';
+import ceramicPolish from '../assets/images/luxury_ceramic_polish_1798115546996.jpg';
+import motorcycleRepaint from '../assets/images/motorcycle_repaint_1798115546175.jpg';
+import truckPaint from '../assets/images/commercial_truck_paint_1798115547647.jpg';
+import dentBefore from '../assets/images/car_dent_before_1798115547888.jpg';
+import dentAfter from '../assets/images/car_dent_after_1798115548003.jpg';
+
 export const IMAGES = {
-  heroBooth: '/src/assets/images/hero_paint_booth_1798115547137.jpg',
-  ceramicPolish: '/src/assets/images/luxury_ceramic_polish_1798115546996.jpg',
-  motorcycleRepaint: '/src/assets/images/motorcycle_repaint_1798115546175.jpg',
-  truckPaint: '/src/assets/images/commercial_truck_paint_1798115547647.jpg',
-  dentBefore: '/src/assets/images/car_dent_before_1798115547888.jpg',
-  dentAfter: '/src/assets/images/car_dent_after_1798115548003.jpg',
+  heroBooth,
+  ceramicPolish,
+  motorcycleRepaint,
+  truckPaint,
+  dentBefore,
+  dentAfter,
 } as const;
+
+
 
 export const BUSINESS_INFO = {
   name: 'ApexCoat AutoWorks',
